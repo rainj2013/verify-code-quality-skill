@@ -1,0 +1,18 @@
+{
+  "language": "java",
+  "ecosystem": "maven",
+  "test_framework": "testng",
+  "commands": {
+    "test": "./mvnw test -DsuiteXmlFile=src/test/resources/testng.xml",
+    "coverage": "./mvnw test jacoco:report -DsuiteXmlFile=src/test/resources/testng.xml"
+  },
+  "coverage": {
+    "kind": "jacoco",
+    "file": "target/site/jacoco/jacoco.xml"
+  },
+  "notes": [
+    "Copy this file to verify.config.json in a target project to override auto-detection.",
+    "commands.test can be any command that returns exit code 0 on success.",
+    "Coverage is optional and supporting-only; omit commands.coverage if the project has no stable coverage task."
+  ]
+}

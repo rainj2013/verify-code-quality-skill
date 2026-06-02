@@ -1,0 +1,88 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "VIP discount threshold",
+      "priority": "P0",
+      "risk": "HIGH",
+      "business_rule": "VIP customers receive a 10 yuan discount only when order amount is greater than 100 yuan.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "statement": "Given a VIP order amount of exactly 100 yuan, the system returns 0 yuan discount.",
+          "examples": [
+            {
+              "input": "customerLevel=VIP, amountYuan=100, couponApplied=false",
+              "expected": "discountYuan=0"
+            }
+          ]
+        },
+        {
+          "id": "AC-002",
+          "statement": "Given a VIP order amount of 101 yuan, the system returns 10 yuan discount.",
+          "examples": [
+            {
+              "input": "customerLevel=VIP, amountYuan=101, couponApplied=false",
+              "expected": "discountYuan=10"
+            }
+          ]
+        }
+      ],
+      "out_of_scope": [],
+      "open_questions": []
+    },
+    {
+      "id": "REQ-002",
+      "title": "Discount exclusion rules",
+      "priority": "P1",
+      "risk": "MEDIUM",
+      "business_rule": "Regular customers do not receive VIP discount, and coupon orders do not stack with VIP discount.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-003",
+          "statement": "Given a regular customer order above 100 yuan, the system returns 0 yuan discount.",
+          "examples": [
+            {
+              "input": "customerLevel=REGULAR, amountYuan=200, couponApplied=false",
+              "expected": "discountYuan=0"
+            }
+          ]
+        },
+        {
+          "id": "AC-004",
+          "statement": "Given a VIP order above 100 yuan with coupon already applied, the system returns 0 yuan discount.",
+          "examples": [
+            {
+              "input": "customerLevel=VIP, amountYuan=200, couponApplied=true",
+              "expected": "discountYuan=0"
+            }
+          ]
+        }
+      ],
+      "out_of_scope": [],
+      "open_questions": []
+    },
+    {
+      "id": "REQ-003",
+      "title": "Invalid amount handling",
+      "priority": "P1",
+      "risk": "MEDIUM",
+      "business_rule": "Negative order amount is invalid and must be rejected.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-005",
+          "statement": "Given a negative order amount, the system throws an IllegalArgumentException.",
+          "examples": [
+            {
+              "input": "customerLevel=VIP, amountYuan=-1, couponApplied=false",
+              "expected": "IllegalArgumentException"
+            }
+          ]
+        }
+      ],
+      "out_of_scope": [],
+      "open_questions": []
+    }
+  ]
+}
+

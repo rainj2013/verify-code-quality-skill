@@ -1,0 +1,36 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Orders at exactly 100 yuan must not receive VIP discount",
+      "priority": "P0",
+      "risk": "HIGH",
+      "business_rule": "VIP discount applies only when order amount is greater than 100 yuan.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "statement": "Given a VIP order amount of 100 yuan, the system does not apply the discount.",
+          "examples": [
+            {
+              "input": "vip=true, amount=100",
+              "expected": "discount=0"
+            }
+          ]
+        },
+        {
+          "id": "AC-002",
+          "statement": "Given a VIP order amount of 101 yuan, the system applies the configured VIP discount.",
+          "examples": [
+            {
+              "input": "vip=true, amount=101",
+              "expected": "discount > 0"
+            }
+          ]
+        }
+      ],
+      "out_of_scope": [],
+      "open_questions": []
+    }
+  ]
+}
+

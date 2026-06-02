@@ -1,0 +1,13 @@
+{
+  "language": "java",
+  "ecosystem": "custom-javac",
+  "test_framework": "plain-main-test-harness",
+  "commands": {
+    "test": "./mvnw test",
+    "coverage": "./mvnw test jacoco:report"
+  },
+  "coverage": {
+    "kind": "jacoco",
+    "file": "target/site/jacoco/jacoco.xml"
+  }
+}

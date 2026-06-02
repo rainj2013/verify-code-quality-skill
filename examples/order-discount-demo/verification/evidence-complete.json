@@ -1,0 +1,41 @@
+{
+  "evidence": [
+    {
+      "requirement_id": "REQ-001",
+      "covers": ["AC-001"],
+      "type": "unit",
+      "name": "OrderServiceTest.vipAtExactly100DoesNotReceiveDiscount",
+      "status": "PASS",
+      "command": "../../scripts/run_tests.sh . build-result.json",
+      "actual_result": "VIP amount 100 returned discountYuan=0."
+    },
+    {
+      "requirement_id": "REQ-001",
+      "covers": ["AC-002"],
+      "type": "unit",
+      "name": "OrderServiceTest.vipAbove100ReceivesDiscount",
+      "status": "PASS",
+      "command": "../../scripts/run_tests.sh . build-result.json",
+      "actual_result": "VIP amount 101 returned discountYuan=10."
+    },
+    {
+      "requirement_id": "REQ-002",
+      "covers": ["AC-003", "AC-004"],
+      "type": "unit",
+      "name": "OrderServiceTest.nonVipDoesNotReceiveDiscount and couponOrderDoesNotStackDiscount",
+      "status": "PASS",
+      "command": "../../scripts/run_tests.sh . build-result.json",
+      "actual_result": "Regular customer and coupon-applied VIP order both returned discountYuan=0."
+    },
+    {
+      "requirement_id": "REQ-003",
+      "covers": ["AC-005"],
+      "type": "unit",
+      "name": "OrderServiceTest.negativeAmountIsRejected",
+      "status": "PASS",
+      "command": "../../scripts/run_tests.sh . build-result.json",
+      "actual_result": "Negative amount threw IllegalArgumentException."
+    }
+  ]
+}
+

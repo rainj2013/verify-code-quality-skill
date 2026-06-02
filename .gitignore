@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Demo/generated verification outputs
+examples/**/target/
+examples/**/build-result.json
+examples/**/build-result.log
+examples/**/coverage-result.json
+examples/**/coverage-result.log
+examples/**/acceptance-matrix-*.json
+examples/**/verification-plan.json
+examples/**/Verification_Report_*.md
+
+# Local verification outputs
+build-result.json
+build-result.log
+coverage-result.json
+coverage-result.log
+acceptance-matrix.json
+verification-plan.json
+Verification_Report.md

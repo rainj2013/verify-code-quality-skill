@@ -1,0 +1,14 @@
+{
+  "evidence": [
+    {
+      "requirement_id": "REQ-001",
+      "covers": ["AC-001"],
+      "type": "unit",
+      "name": "OrderServiceTest.vipAtExactly100DoesNotReceiveDiscount",
+      "status": "PASS",
+      "command": "../../scripts/run_tests.sh . build-result.json",
+      "actual_result": "VIP amount 100 returned discountYuan=0."
+    }
+  ]
+}
+

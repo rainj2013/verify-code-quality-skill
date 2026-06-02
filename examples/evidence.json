@@ -1,0 +1,14 @@
+{
+  "evidence": [
+    {
+      "requirement_id": "REQ-001",
+      "covers": ["AC-001", "AC-002"],
+      "type": "unit",
+      "name": "OrderServiceTest.vipDiscountThreshold",
+      "status": "PASS",
+      "command": "mvn test -Dtest=OrderServiceTest#vipDiscountThreshold",
+      "actual_result": "Both threshold assertions passed."
+    }
+  ]
+}
+
